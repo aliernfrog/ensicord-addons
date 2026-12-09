@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readdir, rm, writeFile } from "fs/promises";
 import { rollup } from "rollup";
+import terser from "@rollup/plugin-terser";
 
 const ADDONS_DIR = "./addons";
 const SCRIPTS_DIR = "./scripts"
@@ -37,7 +38,15 @@ async function main() {
       const bundle = await rollup({
         input: scriptPath,
         plugins: [
-          //terser({ format: { comments: false } })
+          terser({
+            maxWorkers: 1,
+            format: {
+              comments: false,
+              semicolons: true
+            },
+            compress: true,
+            mangle: true
+          })
         ]
       });
       const { output } = await bundle.generate({

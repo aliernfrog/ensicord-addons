@@ -20,7 +20,7 @@ ensicord.addEventListener("MessageSent", (message) => {
   const n2 = randomNum(0, 150);
   const op = randomize(Object.keys(ops));
 
-  message.channel.send(
+  message.channel.sendMessage(
     `${n1} ${op} ${n2} = ${(ops[op])(n1, n2)}`
   );
 });
