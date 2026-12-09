@@ -16,5 +16,8 @@
   "bugs": {
     "url": "https://github.com/aliernfrog/ensicord-addons/issues"
   },
-  "homepage": "https://github.com/aliernfrog/ensicord-addons#readme"
+  "homepage": "https://github.com/aliernfrog/ensicord-addons#readme",
+  "devDependencies": {
+    "rollup": "^4.70.2"
+  }
 }

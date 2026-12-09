@@ -1,12 +1,14 @@
 import { copyFile, mkdir, readdir, rm, writeFile } from "fs/promises";
+import { rollup } from "rollup";
 
 const ADDONS_DIR = "./addons";
+const SCRIPTS_DIR = "./scripts"
 const STATIC_DIR = "./static";
 const OUTPUT_DIR = "./dist";
 const META_FILE = `${OUTPUT_DIR}/all`;
 
 const fields = [
-  "meta"
+  "meta", "script"
 ];
 
 const metas = [];
@@ -29,6 +31,24 @@ async function main() {
       const resolved = await resolve(mdl[field]);
       if (resolved || resolved === false) addon[field] = resolved;
     }
+    if (addon.script) {
+      const scriptPath = `${SCRIPTS_DIR}/${addon.script}`;
+      console.log(`Building script of ${addon.meta.name}: ${scriptPath}`);
+      const bundle = await rollup({
+        input: scriptPath,
+        plugins: [
+          //terser({ format: { comments: false } })
+        ]
+      });
+      const { output } = await bundle.generate({
+        format: "cjs", exports: "none"
+      });
+      await bundle.close();
+      const minified = output[0].code.trim();
+      addon.loader = `(ensicord)=>{${minified}}`;
+      addon.meta.type = "Behavior";
+    }
+    else addon.meta.type = "Dataset";
     metas.push(addon.meta);
     const targetDir = `${OUTPUT_DIR}/${id}`;
     await writeFile(targetDir, JSON.stringify(addon));

@@ -4,3 +4,5 @@ export const meta = {
   thumbnail: "icons/mafs.png",
   authors: [ "infini0083" ]
 }
+
+export const script = "maths.js";
