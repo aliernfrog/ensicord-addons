@@ -49,6 +49,7 @@ async function main() {
       addon.meta.type = "Behavior";
     }
     else addon.meta.type = "Dataset";
+    addon.meta.id = id;
     metas.push(addon.meta);
     const targetDir = `${OUTPUT_DIR}/${id}`;
     await writeFile(targetDir, JSON.stringify(addon));
