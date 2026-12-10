@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/aliernfrog/ensicord-addons#readme",
   "devDependencies": {
+    "@rollup/plugin-json": "^6.2.0",
     "@rollup/plugin-terser": "^1.1.0",
     "rollup": "^4.70.2"
   }
